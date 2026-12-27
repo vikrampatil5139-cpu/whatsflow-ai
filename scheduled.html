@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Scheduled Follow-up - WhatsFlow AI</title>
+<style>
+body{font-family:Arial;background:#f0f2f5;margin:0;padding:20px}
+.box{max-width:800px;margin:auto;background:white;border-radius:10px;padding:20px}
+h2{color:#075e54}
+input,select,textarea{padding:10px;margin:5px;border:1px solid #ccc;border-radius:8px;width:95%}
+button{background:#25d366;color:white;border:none;padding:10px 15px;border-radius:8px;cursor:pointer}
+table{width:100%;border-collapse:collapse;margin-top:15px}
+th,td{padding:10px;border-bottom:1px solid #ddd;text-align:left;font-size:14px}
+.pending{color:orange;font-weight:bold}
+.sent{color:green;font-weight:bold}
+.back{color:#075e54;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="box">
+<a class="back" href="dashbord.html">⬅ Back to Dashboard</a>
+<h2>⏰ Scheduled Follow-up</h2>
+<p>Team: Kiran | Ahesan | Hammad</p>
+
+<select id="customer">
+<option>Priya Sharma - 9876543210</option>
+<option>Rahul Patil - 9663415139</option>
+<option>Asha Kolekar - 8970195385</option>
+<option>Sneha Desai - 8747014087</option>
+</select>
+<textarea id="msg" rows="2" placeholder="Message likho... Ex: Hi Priya! Kal aapka appointment hai"></textarea>
+<input type="datetime-local" id="time">
+<br>
+<button onclick="add()">+ Schedule Karo</button>
+
+<table><thead><tr><th>Customer</th><th>Message</th><th>Time</th><th>Status</th><th>Action</th></tr></thead>
+<tbody id="list"></tbody></table>
+<p id="count"></p>
+</div>
+<script>
+let list=[
+{customer:"Priya Sharma - 9876543210",msg:"Hi Priya! Aapka parlour appointment kal 11 baje hai",time:"2026-12-26 11:00",status:"Pending"},
+{customer:"Rahul Patil - 9663415139",msg:"Hi Rahul! Payment link bhej raha hu",time:"2026-12-26 18:00",status:"Pending"},
+];
+function show(){
+let h="";
+list.forEach((c,i)=>{
+h+=`<tr><td>${c.customer}</td><td>${c.msg}</td><td>${c.time}</td><td class="${c.status=='Pending'?'pending':'sent'}">${c.status}</td><td><button onclick="send(${i})">Send Now</button> <button onclick="del(${i})">Delete</button></td></tr>`;
+});
+document.getElementById("list").innerHTML=h;
+document.getElementById("count").innerText="Total Scheduled: "+list.length;
+}
+function add(){
+let m=document.getElementById("msg").value;
+let t=document.getElementById("time").value;
+if(!m||!t){alert("Message aur Time dono dalo");return;}
+list.push({customer:document.getElementById("customer").value,msg:m,time:t,status:"Pending"});
+show();alert("Follow-up Schedule Ho Gaya!");
+}
+function send(i){list[i].status="Sent";show();alert("Message Bhej Diya!");}
+function del(i){list.splice(i,1);show();}
+show();
+</script>
+</body>
+</html>

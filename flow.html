@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>WhatsFlow AI - Flow Builder</title>
+<style>
+body { font-family: Arial; margin:0; background:#f0f2f5; }
+.top { background:#075E54; color:white; padding:15px 25px; }
+.box { background:white; margin:20px; padding:20px; border-radius:12px; }
+input { width:90%; padding:12px; margin:8px 0; border:1px solid #ccc; border-radius:8px; }
+button { background:#25D366; color:white; padding:12px 20px; border:none; border-radius:8px; cursor:pointer; }
+.chat { background:#e5ddd5; padding:15px; border-radius:10px; margin-top:15px; }
+.msg { background:white; padding:10px; border-radius:8px; margin:5px 0; }
+</style>
+</head>
+<body>
+<div class="top"><h2>WhatsFlow AI - Flow Builder</h2></div>
+<div class="box">
+<h3>1. Naya Flow Banao</h3>
+<p>Agar user ye bolega:</p>
+<input id="key" placeholder="Jaise: Hi, Price, Timing">
+<p>To Bot ye jawab dega:</p>
+<input id="reply" placeholder="Jaise: Hello! Price list ye hai...">
+<br><button onclick="saveFlow()">Flow Save Karo</button>
+<p id="saved" style="color:green;"></p>
+</div>
+
+<div class="box">
+<h3>2. Test Karo - Yaha Chat Karke Dekho</h3>
+<input id="testMsg" placeholder="Yaha Hi ya Price likh ke dekho">
+<button onclick="testChat()">Bhejo</button>
+<div class="chat" id="chatBox">
+<div class="msg"><b>Bot:</b> Hello! Main WhatsFlow AI hu. Hi likh ke bhejo.</div>
+</div>
+</div>
+<script>
+let myKey = "hi";
+let myReply = "Hello! Kaise ho? Price ke liye Price likho.";
+function saveFlow(){
+  myKey = document.getElementById("key").value.toLowerCase();
+  myReply = document.getElementById("reply").value;
+  document.getElementById("saved").innerText = "Flow Save Ho Gaya! Ab neeche test karo.";
+}
+function testChat(){
+  let msg = document.getElementById("testMsg").value.toLowerCase();
+  let box = document.getElementById("chatBox");
+  box.innerHTML += "<div class='msg'><b>Tum:</b> " + msg + "</div>";
+  let ans = "Sorry, iske liye flow nahi banaya hai.";
+  if(msg.includes(myKey)) ans = myReply;
+  if(msg.includes("hi")) ans = "Hello! Kaise ho? Price ke liye Price likho.";
+  if(msg.includes("price")) ans = "Hamari Price List: Basic 499, Pro 999";
+  setTimeout(()=>{ box.innerHTML += "<div class='msg'><b>Bot:</b> " + ans + "</div>"; }, 500);
+}
+</script>
+</body>
+</html>

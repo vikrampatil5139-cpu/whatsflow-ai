@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Contacts - WhatsFlow AI</title>
+<style>
+body{font-family:Arial;background:#f0f2f5;margin:0;padding:20px}
+.box{max-width:800px;margin:auto;background:white;border-radius:10px;padding:20px}
+h2{color:#075e54}
+input,select{padding:10px;margin:5px;border:1px solid #ccc;border-radius:8px}
+button{background:#25d366;color:white;border:none;padding:10px 15px;border-radius:8px;cursor:pointer}
+table{width:100%;border-collapse:collapse;margin-top:15px}
+th,td{padding:10px;border-bottom:1px solid #ddd;text-align:left;font-size:14px}
+.tag{background:#dcf8c6;padding:3px 8px;border-radius:10px;font-size:12px}
+.optin{color:green}.optout{color:red}
+.back{color:#075e54;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="box">
+<a class="back" href="dashbord.html">⬅ Back to Dashboard</a>
+<h2>📞 Contact Management</h2>
+<p>Team: Kiran | Ahesan | Hammad</p>
+<input id="name" placeholder="Customer Name">
+<input id="phone" placeholder="Phone Number">
+<select id="tag"><option>New</option><option>Regular</option><option>VIP</option></select>
+<select id="opt"><option>Opt-In</option><option>Opt-Out</option></select>
+<button onclick="add()">+ Add Contact</button>
+<input id="search" placeholder="🔍 Search..." onkeyup="filter()" style="width:95%">
+<table><thead><tr><th>Name</th><th>Phone</th><th>Tag</th><th>Status</th><th>Action</th></tr></thead>
+<tbody id="list"></tbody></table>
+<p id="count"></p>
+</div>
+<script>
+let contacts=[
+{name:"Priya Sharma",phone:"9876543210",tag:"VIP",opt:"Opt-In"},
+{name:"Rahul Patil",phone:"9663415139",tag:"Regular",opt:"Opt-In"},
+{name:"Asha Kolekar",phone:"8970195385",tag:"New",opt:"Opt-Out"},
+{name:"Sneha Desai",phone:"8747014087",tag:"Regular",opt:"Opt-In"},
+];
+function show(){
+let h="";
+contacts.forEach((c,i)=>{
+h+=`<tr><td>${c.name}</td><td>${c.phone}</td><td><span class="tag">${c.tag}</span></td><td class="${c.opt=='Opt-In'?'optin':'optout'}">${c.opt}</td><td><button onclick="del(${i})">Delete</button></td></tr>`;
+});
+document.getElementById("list").innerHTML=h;
+document.getElementById("count").innerText="Total Contacts: "+contacts.length;
+}
+function add(){
+let n=document.getElementById("name").value;
+let p=document.getElementById("phone").value;
+if(!n||!p){alert("Name aur Phone dalo");return;}
+contacts.push({name:n,phone:p,tag:document.getElementById("tag").value,opt:document.getElementById("opt").value});
+show();alert("Contact Add Ho Gaya!");
+}
+function del(i){contacts.splice(i,1);show();}
+function filter(){
+let s=document.getElementById("search").value.toLowerCase();
+document.querySelectorAll("#list tr").forEach(r=>{r.style.display=r.innerText.toLowerCase().includes(s)?"":"none";});
+}
+show();
+</script>
+</body>
+</html>

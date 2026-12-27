@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Dashboard - WhatsFlow AI</title>
+<style>
+*{margin:0;padding:0;font-family:Arial}
+body{background:#0a1f1a;color:white;padding:20px}
+.top{display:flex;justify-content:space-between;align-items:center;max-width:1000px;margin:auto}
+.logo{font-size:24px;font-weight:bold;color:#25d366}
+.logo span{color:white}
+.top p{color:#aaa;font-size:14px}
+.back{color:#25d366;text-decoration:none;font-size:14px}
+.cards{display:flex;gap:15px;flex-wrap:wrap;max-width:1000px;margin:20px auto}
+.card{flex:1;min-width:180px;background:#132e26;padding:20px;border-radius:15px;border:1px solid #1e4a38}
+.card small{color:#aaa}
+.card b{font-size:32px;display:block;margin:8px 0;color:#25d366}
+.card p{font-size:13px;color:#ccc}
+.live{background:#25d366;color:black;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;max-width:1000px;margin:auto}
+.box{background:white;color:black;padding:20px;border-radius:15px}
+.box h3{color:#075e54;margin-bottom:12px}
+.btn{width:100%;padding:14px;margin:6px 0;border:none;border-radius:10px;cursor:pointer;font-weight:bold;font-size:15px;text-align:left}
+.b1{background:#dcf8c6}.b2{background:#e7f3ff}.b3{background:#fff4d6}.b4{background:#ffe8e8}.b5{background:#e8ffe8}.b6{background:#f3e8ff}
+.bar{height:12px;background:#eee;border-radius:10px;margin:8px 0;overflow:hidden}
+.fill{height:100%;background:#25d366}
+</style>
+</head>
+<body>
+<div class="top">
+<div><div class="logo">💬 WhatsFlow <span>AI</span></div><p>Welcome Back, Kiran | Team: Kiran, Ahesan, Hammad</p></div>
+<div><span class="live">● LIVE</span><br><br><a class="back" href="home.html">⬅ Home</a></div>
+</div>
+
+<div class="cards">
+<div class="card"><small>📩 Aaj ke Messages</small><b>124</b><p>↑ 12% kal se jyada</p></div>
+<div class="card"><small>🤖 Auto Reply</small><b>86</b><p>69% kaam AI ne kiya</p></div>
+<div class="card"><small>👥 Total Contacts</small><b>1,240</b><p>+48 naye iss hafte</p></div>
+<div class="card"><small>💰 Aaj ki Payment</small><b>₹4,750</b><p>5 Payment Paid</p></div>
+</div>
+
+<div class="grid">
+<div class="box">
+<h3>🚀 Sab Features - Yaha se kholo</h3>
+<button class="btn b1" onclick="location.href='chatbot.html'">🤖 AI Chatbot - Auto Reply Test Karo →</button>
+<button class="btn b2" onclick="location.href='contacts.html'">👥 Contacts - Saare Customer →</button>
+<button class="btn b3" onclick="location.href='scheduled.html'">⏰ Scheduled Follow-up →</button>
+<button class="btn b4" onclick="location.href='broadcast.html'">📢 Broadcast - Sabko Offer Bhejo →</button>
+<button class="btn b5" onclick="location.href='flow.html'">🔀 Flow Builder - Chat ka Flow →</button>
+<button class="btn b6" onclick="location.href='reports.html'">📊 Reports & Payments →</button>
+</div>
+<div class="box">
+<h3>📊 Aaj ka Report</h3>
+<p>Auto Reply - 69%</p><div class="bar"><div class="fill" style="width:69%"></div></div>
+<p>Manual Reply - 31%</p><div class="bar"><div class="fill" style="width:31%;background:#f4a259"></div></div>
+<p style="margin-top:15px"><b>Top Customer:</b> Priya Sharma - ₹500 Paid ✅</p>
+<p><b>Pending:</b> Rahul Patil - ₹999 - Follow-up bhejo</p>
+<p style="margin-top:15px;color:#075e54"><b>AI Tip:</b> Shaam 6 baje Broadcast bhejo, sabse jyada log dekhte hai!</p>
+</div>
+</div>
+</body>
+</html>

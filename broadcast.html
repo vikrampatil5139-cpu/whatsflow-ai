@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>WhatsFlow AI - Broadcast</title>
+<style>
+body { font-family: Arial; margin:0; background:#f0f2f5; }
+.top { background:#075E54; color:white; padding:15px 25px; }
+.box { background:white; margin:20px; padding:20px; border-radius:12px; }
+textarea { width:95%; height:80px; padding:10px; border-radius:8px; }
+button { background:#25D366; color:white; padding:12px 25px; border:none; border-radius:8px; cursor:pointer; font-size:16px; }
+</style>
+</head>
+<body>
+<div class="top"><h2>WhatsFlow AI - Broadcast</h2></div>
+<div class="box">
+<h3>Ek Saath Sabko Message Bhejo</h3>
+<textarea id="msg" placeholder="Yaha apna message likho... Jaise: Kal exam hai"></textarea><br><br>
+<label><input type="checkbox" checked> 340 Customers ko bhejna hai</label><br><br>
+<button onclick="send()">Broadcast Bhejo</button>
+<p id="result" style="color:green; font-weight:bold;"></p>
+</div>
+<script>
+function send(){
+  let m = document.getElementById("msg").value;
+  if(m==""){ alert("Pehle message likho!"); return; }
+  document.getElementById("result").innerText = "Ho Gaya! 340 logo ko ye message chala gaya: " + m;
+}
+</script>
+</body>
+</html>

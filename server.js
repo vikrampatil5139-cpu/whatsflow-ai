@@ -14,7 +14,6 @@ function saveDB(data) {
 }
 const express = require('express');
 const app = express();
-const PORT = 3000;
 
 app.use(express.json());
 app.use(express.static(__dirname)); // Saari HTML files yahi se chalegi
@@ -52,4 +51,5 @@ app.get('/api/dashboard', (req, res) => {
   res.json({ messages: 124, autoReply: 86, contacts: 1240, collection: 4750, team: ["Kiran", "Ahesan", "Hammad"] });
 });
 
-app.listen(PORT, () => console.log(`✅ Server chal raha hai: http://localhost:3000/home.html`));
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => console.log('Server chalu hai PORT ' + PORT));
